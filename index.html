@@ -52,7 +52,7 @@ input[type=range]{width:100%;accent-color:var(--verde2);margin-top:10px}
 .btn.ouro{background:var(--ouro);color:var(--verde)}
 .btn.claro{background:#fff;color:var(--verde2);border:1px solid var(--verde2)}
 .total{font-weight:700;color:var(--verde)}
-.barra{position:sticky;top:60px;z-index:4;background:var(--off);padding:10px 0 8px;margin:-6px 0 12px}
+.barra{position:static;background:var(--off);padding:10px 0 8px;margin:-6px 0 12px}
 .barra .linha{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);font-weight:600;margin-bottom:6px}
 .prog{height:8px;background:var(--line);border-radius:4px;overflow:hidden}
 .prog i{display:block;height:100%;background:linear-gradient(90deg,var(--verde2),var(--ouro));width:0;transition:width .25s}
@@ -94,6 +94,20 @@ input[type=range]{width:100%;accent-color:var(--verde2);margin-top:10px}
 footer{text-align:center;color:var(--muted);font-size:12px;padding:10px 18px 30px;position:relative;z-index:1}
 .oculto{display:none!important}
 @media (max-width:620px){.escolha{grid-template-columns:1fr}.topo .dir{display:none}.card{padding:17px}.placar b{font-size:24px}.barra{top:60px}}
+.qfig{margin:0 0 16px;text-align:center}
+.qfig svg{width:100%;max-width:560px;height:auto;border-radius:10px;background:#000;display:inline-block}
+.qfig figcaption{font-size:12.5px;color:var(--muted);margin-top:5px}
+.corrigida .qfig svg{max-width:440px}
+.mapa{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+.mapa button{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:#fff;font:700 12px Manrope,sans-serif;color:var(--muted);cursor:pointer;padding:0}
+.mapa button.feita{background:var(--pri-soft);color:var(--verde2);border-color:var(--verde2)}
+.mapa button.ok{background:var(--ok-bg);color:var(--ok);border-color:var(--ok)}
+.mapa button.no{background:var(--err-bg);color:var(--err);border-color:var(--err)}
+.mapa button.atual{outline:2px solid var(--ouro);outline-offset:1px}
+.dica{font-size:13px;color:var(--muted);text-align:center;margin:-6px 0 10px}
+.rodape-q .nav{display:flex;gap:8px}
+.btn.peq{padding:9px 14px;font-size:13px}
+.opcoes label{align-items:flex-start}
 </style>
 </head>
 <body class="inicio">
@@ -105,6 +119,9 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:10px 18px 30p
 <main id="app"></main>
 <footer>Escola de Ultrassonografia Toledo · Questões autorais no modelo da prova do TEGO, para fins de estudo.</footer>
 
+<script src="svg-us.js"></script>
+<script src="imagens.js"></script>
+<script src="speckle.js"></script>
 <script>
 /* ===================== BANCO DE QUESTÕES ===================== */
 const BANCO = [
@@ -429,13 +446,14 @@ com:"Limão, banana, cisterna magna obliterada e ventriculomegalia: espinha bíf
 /* ===================== APP ===================== */
 const $app = document.getElementById("app");
 const LETRAS = "ABCDE";
+const IMG = window.IMG || {};
 const nGO = BANCO.filter(q=>q.area==="GO").length, nOB = BANCO.filter(q=>q.area==="OB").length;
-let cfg = {go:10, ob:10, imediata:false};
-let prova = null; // {qs:[{q, ordem:[idx], resp:null}], fim:false, inicio}
+let cfg = {go:10, ob:10, imediata:true};
+let prova = null; // {qs:[{q, ordem, sel, resp, conf}], atual, inicio}
 let filtro = "todas";
 
 const embaralhar = a => { a = a.slice(); for (let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
-const esc = s => s.replace(/[&<>]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const acertou = it => it.resp!==null && it.q.alts[it.resp].ok;
 
 function telaInicio(){
   document.body.classList.add("inicio");
@@ -443,13 +461,14 @@ function telaInicio(){
   <section class="card">
     <h1>Simulado TEGO</h1>
     <div class="faixa"></div>
-    <p class="lead">Questões de <b>ginecologia</b> e <b>obstetrícia</b> no modelo da prova do Título de Especialista, com ênfase em ultrassonografia. Cada alternativa tem correção comentada.</p>
+    <p class="lead">Questões de <b>ginecologia</b> e <b>obstetrícia</b> no modelo da prova do Título de Especialista, com ênfase em ultrassonografia e imagens em todas as questões. Cada alternativa tem correção comentada.</p>
     <div class="escolha">
       ${blocoArea("go","Ginecologia","SOP, endométrio, miomas, massas anexiais, ectópica…",nGO)}
       ${blocoArea("ob","Obstetrícia","Datação, TN, colo, crescimento, Doppler, placenta, gêmeos…",nOB)}
     </div>
     <div class="opcoes">
-      <label><input type="checkbox" id="imediata" ${cfg.imediata?"checked":""}> Mostrar a correção logo após cada resposta (modo estudo)</label>
+      <label><input type="radio" name="modo" value="1" ${cfg.imediata?"checked":""}> <span><b>Modo estudo</b> — corrige cada questão ao confirmar</span></label>
+      <label><input type="radio" name="modo" value="0" ${!cfg.imediata?"checked":""}> <span><b>Modo prova</b> — correção só no final</span></label>
     </div>
     <button class="btn ouro" id="iniciar">Iniciar simulado · <span id="tot"></span> questões</button>
     <p class="lead" style="font-size:13px;margin-top:12px">As questões e as alternativas aparecem em ordem aleatória a cada simulado.</p>
@@ -464,7 +483,7 @@ function telaInicio(){
     cfg[a]=Math.max(0,Math.min(max,cfg[a]+(+b.dataset.d))); atualizar();
   });
   ["go","ob"].forEach(a=>document.getElementById("r-"+a).oninput=e=>{cfg[a]=+e.target.value; atualizar();});
-  document.getElementById("imediata").onchange=e=>cfg.imediata=e.target.checked;
+  $app.querySelectorAll("[name=modo]").forEach(r=>r.onchange=()=>cfg.imediata=r.value==="1");
   document.getElementById("iniciar").onclick=iniciar;
   atualizar();
 }
@@ -479,30 +498,31 @@ function blocoArea(a,nome,desc,max){
 function iniciar(){
   const go = embaralhar(BANCO.filter(q=>q.area==="GO")).slice(0,cfg.go);
   const ob = embaralhar(BANCO.filter(q=>q.area==="OB")).slice(0,cfg.ob);
-  prova = { qs: embaralhar(go.concat(ob)).map(q=>({q, ordem:embaralhar([0,1,2,3,4]), resp:null, vista:false})), fim:false, inicio:Date.now() };
+  prova = { qs: embaralhar(go.concat(ob)).map(q=>({q, ordem:embaralhar([0,1,2,3,4]), sel:null, resp:null, conf:false})), atual:0, inicio:Date.now() };
   filtro="todas";
-  telaProva();
-  scrollTo({top:0});
+  telaProva(); relogio();
 }
 
+function figura(q){
+  const f = IMG[q.tema]; if (!f) return "";
+  return `<figure class="qfig">${f.svg}<figcaption>${f.cap}</figcaption></figure>`;
+}
 function htmlQuestao(it,i,mostrar){
   const q=it.q, tag=q.area==="GO"?'<span class="tag go">Ginecologia</span>':'<span class="tag ob">Obstetrícia</span>';
   let status="";
-  if (mostrar){
-    const certa = it.resp!==null && q.alts[it.resp].ok;
-    status = it.resp===null ? '<p class="res-q br">Em branco</p>' : certa ? '<p class="res-q ok">✓ Você acertou</p>' : '<p class="res-q no">✗ Você errou</p>';
-  }
+  if (mostrar) status = it.resp===null ? '<p class="res-q br">Em branco</p>' : acertou(it) ? '<p class="res-q ok">✓ Você acertou</p>' : '<p class="res-q no">✗ Você errou</p>';
   const alts = it.ordem.map((k,pos)=>{
     const a=q.alts[k]; let cls="alt";
     if (mostrar){ if(a.ok) cls+=" certa"; else if(it.resp===k) cls+=" errada"; }
-    else if (it.resp===k) cls+=" marcada";
+    else if ((it.conf?it.resp:it.sel)===k) cls+=" marcada";
     const exp = mostrar ? `<span class="exp">${a.ok?"<b>Correta.</b>":'<b class="n">Incorreta.</b>'} ${a.e}</span>` : "";
-    return `<li class="${cls}" data-q="${i}" data-k="${k}"><span class="l">${LETRAS[pos]}</span><span class="txt">${a.t}${exp}</span></li>`;
+    return `<li class="${cls}" data-k="${k}"><span class="l">${LETRAS[pos]}</span><span class="txt">${a.t}${exp}</span></li>`;
   }).join("");
-  return `<article class="card q ${mostrar?"corrigida":""}" id="q${i}">
+  return `<article class="card q ${mostrar||it.conf?"corrigida":""}" id="q${i}">
     <div class="meta"><span class="num">${i+1}.</span>${tag}<span class="tag tema">${q.tema}</span></div>
     ${status}
     <p class="enun">${q.enun}</p>
+    ${figura(q)}
     <ul class="alts">${alts}</ul>
     ${mostrar?`<div class="coment"><strong>Para fixar:</strong> ${q.com}</div>`:""}
   </article>`;
@@ -510,31 +530,39 @@ function htmlQuestao(it,i,mostrar){
 
 function telaProva(){
   document.body.classList.remove("inicio");
-  const n=prova.qs.length;
+  const n=prova.qs.length, i=prova.atual, it=prova.qs[i];
+  const mostrar = cfg.imediata && it.conf;
+  const ult = i===n-1, feitas = prova.qs.filter(x=>x.conf).length;
+  let acao;
+  if (!it.conf) acao = `<button class="btn" id="confirmar" ${it.sel===null?"disabled":""}>Confirmar resposta</button>`;
+  else if (ult || feitas===n) acao = `<button class="btn ouro" id="fim">Finalizar e ver resultado</button>`;
+  else acao = `<button class="btn ouro" id="prox">Próxima questão →</button>`;
   $app.innerHTML = `
-    <div class="barra"><div class="linha"><span id="resp">0 de ${n} respondidas</span><span id="tempo">00:00</span></div><div class="prog"><i id="pbar"></i></div></div>
-    <div id="lista">${prova.qs.map((it,i)=>htmlQuestao(it,i,cfg.imediata&&it.vista)).join("")}</div>
-    <div class="rodape-q"><button class="btn claro" id="sair">Voltar ao início</button><button class="btn ouro" id="fim">Finalizar e ver correção</button></div>`;
-  $app.querySelector("#lista").onclick = e=>{
-    const li=e.target.closest(".alt"); if(!li) return;
-    const i=+li.dataset.q, it=prova.qs[i]; if (cfg.imediata && it.vista) return;
-    it.resp=+li.dataset.k;
-    if (cfg.imediata) it.vista=true;
-    document.getElementById("q"+i).outerHTML = htmlQuestao(it,i,cfg.imediata&&it.vista);
-    progresso();
+    <div class="barra"><div class="linha"><span>Questão ${i+1} de ${n} · ${feitas} respondidas</span><span id="tempo">${mmss(Date.now()-prova.inicio)}</span></div><div class="prog"><i style="width:${100*feitas/n}%"></i></div>
+      <nav class="mapa">${prova.qs.map((x,k)=>`<button data-ir="${k}" class="${k===i?"atual ":""}${x.conf?(cfg.imediata?(acertou(x)?"ok":"no"):"feita"):""}" aria-label="Questão ${k+1}">${k+1}</button>`).join("")}</nav></div>
+    ${htmlQuestao(it,i,mostrar)}
+    ${!it.conf?'<p class="dica">Toque numa alternativa e depois em <b>Confirmar resposta</b>.</p>':(!cfg.imediata?'<p class="dica">Resposta registrada. A correção aparece no final.</p>':"")}
+    <div class="rodape-q">
+      <div class="nav"><button class="btn claro" id="ant" ${i===0?"disabled":""}>← Anterior</button>${!it.conf&&!ult?'<button class="btn claro" id="pular">Pular</button>':""}</div>
+      ${acao}
+    </div>
+    <div class="rodape-q" style="margin-top:22px"><button class="btn claro peq" id="sair">Sair</button>${feitas<n?'<button class="btn claro peq" id="fimJa">Encerrar e corrigir</button>':""}</div>`;
+  const ir = k => { prova.atual=k; telaProva(); scrollTo({top:0}); };
+  $app.querySelector(".alts").onclick = e=>{
+    const li=e.target.closest(".alt"); if(!li || it.conf) return;
+    it.sel=+li.dataset.k;
+    $app.querySelectorAll(".alt").forEach(x=>x.classList.toggle("marcada", +x.dataset.k===it.sel));
+    document.getElementById("confirmar").disabled=false;
   };
-  document.getElementById("sair").onclick=()=>{ if(confirm("Sair do simulado? As respostas serão perdidas.")){ pararRelogio(); telaInicio(); } };
-  document.getElementById("fim").onclick=()=>{
-    const br=prova.qs.filter(it=>it.resp===null).length;
-    if (br && !confirm(`Há ${br} questão(ões) em branco. Finalizar mesmo assim?`)) return;
-    finalizar();
-  };
-  progresso(); relogio();
-}
-function progresso(){
-  const n=prova.qs.length, r=prova.qs.filter(it=>it.resp!==null).length;
-  document.getElementById("resp").textContent=`${r} de ${n} respondidas`;
-  document.getElementById("pbar").style.width=(100*r/n)+"%";
+  const b = id => document.getElementById(id);
+  b("confirmar") && (b("confirmar").onclick=()=>{ if(it.sel===null) return; it.resp=it.sel; it.conf=true; telaProva(); if(cfg.imediata) document.getElementById("q"+i).querySelector(".res-q")?.scrollIntoView({behavior:"smooth",block:"center"}); });
+  b("prox") && (b("prox").onclick=()=>{ const k=prova.qs.findIndex((x,k)=>k>i&&!x.conf); ir(k>=0?k:Math.min(i+1,n-1)); });
+  b("pular") && (b("pular").onclick=()=>ir(i+1));
+  b("ant").onclick=()=>ir(i-1);
+  b("fim") && (b("fim").onclick=()=>{ const br=prova.qs.filter(x=>!x.conf).length; if(br && !confirm(`Há ${br} questão(ões) sem resposta. Finalizar mesmo assim?`)) return; finalizar(); });
+  b("fimJa") && (b("fimJa").onclick=()=>{ const br=prova.qs.filter(x=>!x.conf).length; if(confirm(`Encerrar agora? ${br} questão(ões) ficarão em branco.`)) finalizar(); });
+  b("sair").onclick=()=>{ if(confirm("Sair do simulado? As respostas serão perdidas.")){ pararRelogio(); telaInicio(); scrollTo({top:0}); } };
+  $app.querySelectorAll("[data-ir]").forEach(x=>x.onclick=()=>ir(+x.dataset.ir));
 }
 let _t=null;
 const mmss = ms => { const s=Math.floor(ms/1000); return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0"); };
@@ -542,17 +570,17 @@ function relogio(){ pararRelogio(); _t=setInterval(()=>{ const el=document.getEl
 function pararRelogio(){ if(_t) clearInterval(_t); _t=null; }
 
 function finalizar(){
-  pararRelogio(); prova.fim=true; prova.dur=Date.now()-prova.inicio;
+  pararRelogio(); prova.dur=Date.now()-prova.inicio;
+  prova.qs.forEach(it=>{ if(!it.conf) it.resp=null; });
   telaResultado(); scrollTo({top:0});
 }
 function telaResultado(){
   document.body.classList.remove("inicio");
-  const qs=prova.qs, ac=it=>it.resp!==null&&it.q.alts[it.resp].ok;
-  const tot=qs.length, acertos=qs.filter(ac).length;
-  const por=a=>{ const l=qs.filter(it=>it.q.area===a); return l.length?`${l.filter(ac).length}/${l.length}`:"—"; };
+  const qs=prova.qs, tot=qs.length, acertos=qs.filter(acertou).length;
+  const por=a=>{ const l=qs.filter(it=>it.q.area===a); return l.length?`${l.filter(acertou).length}/${l.length}`:"—"; };
   const pct=Math.round(100*acertos/tot);
   const msg = pct>=80?"Excelente desempenho!":pct>=60?"Bom resultado — revise os comentários das que errou.":"Vale revisar os temas e refazer o simulado.";
-  const lista = qs.map((it,i)=>({it,i})).filter(({it})=> filtro==="todas" || (filtro==="erradas" && !ac(it)) || (filtro==="certas" && ac(it)));
+  const lista = qs.map((it,i)=>({it,i})).filter(({it})=> filtro==="todas" || (filtro==="erradas" && !acertou(it)) || (filtro==="certas" && acertou(it)));
   $app.innerHTML = `
     <section class="card">
       <h2>Resultado do simulado</h2><div class="faixa"></div>
@@ -568,7 +596,7 @@ function telaResultado(){
     <div class="rodape-q"><button class="btn claro" id="novo">Configurar novo simulado</button><button class="btn ouro" id="refazer">Refazer com as mesmas quantidades</button></div>`;
   $app.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{ filtro=b.dataset.f; telaResultado(); });
   document.getElementById("novo").onclick=()=>{ telaInicio(); scrollTo({top:0}); };
-  document.getElementById("refazer").onclick=iniciar;
+  document.getElementById("refazer").onclick=()=>{ iniciar(); scrollTo({top:0}); };
 }
 
 telaInicio();
