@@ -168,7 +168,7 @@
     "Doppler espectral da artéria umbilical.");
 
   // 16 ACM — PVS aumentado
-  add("Aloimunização Rh", U.espectro(U.acm(0.7), {lim:80, rotulo:"ACM — 26 semanas · PVS 62 cm/s (1,62 MoM)"}),
+  add("Aloimunização Rh", U.espectro(U.acm(0.62), {lim:80, rotulo:"ACM — 26 semanas · PVS 54 cm/s (1,62 MoM)"}),
     "Doppler da artéria cerebral média com ângulo de insonação próximo de 0°.");
 
   // 17 Placenta baixa
