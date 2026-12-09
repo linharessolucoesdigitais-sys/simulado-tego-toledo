@@ -107,17 +107,47 @@
     U.txt(28,30,"Corte sagital mediano")),
     "Embrião em corte sagital mediano com a medida do CCN.");
 
-  // 12 Translucência nucal
-  add("Translucência nucal aumentada", U.setor(
-    `<path d="M60 120 Q210 60 360 120 L370 236 Q210 260 50 236Z" fill="${F}"/>` +
-    U.circ(278,128,48,"#7c7c7c") + U.elip(162,168,74,40,"#727272") +
-    `<path d="M292 152 Q250 178 196 186 L196 197 Q252 191 302 166 Z" fill="${F}"/>` +
-    `<path d="M302 166 Q252 191 196 197 Q150 201 100 197" stroke="#e6e6e6" stroke-width="3" fill="none"/>` +
-    `<path d="M292 152 Q250 178 196 186" stroke="#cfcfcf" stroke-width="2" fill="none"/>` +
-    `<line x1="318" y1="104" x2="326" y2="118" stroke="#eeeeee" stroke-width="4"/>` +
-    U.cal(232,180,232,194) + U.txt(200,222,"TN 4,0 mm") + U.txt(300,90,"osso nasal") +
-    U.txt(28,30,"12s5d — CCN 64 mm")),
-    "Perfil fetal no corte sagital mediano, com medida da TN.");
+  // 12 Translucência nucal — feto do Reels de TN (corte sagital, cabeça à esquerda, dorso embaixo)
+  (function () {
+    const FETO = "M296 552 C252 524 212 494 200 440 C186 378 206 312 256 274 C300 240 362 230 414 246 C452 254 482 274 498 296 C506 306 512 314 516 320 C528 322 542 328 540 337 C538 343 530 345 531 349 C541 353 545 361 537 365 C545 371 545 381 537 385 C541 397 537 407 525 413 C517 419 517 429 527 437 C537 445 548 448 560 446 C604 440 648 436 690 444 C744 454 790 486 800 534 C808 576 784 606 744 614 C700 622 650 622 600 620 C540 618 490 614 448 606 C392 596 340 580 296 552 Z";
+    const LEQUE = "M178 8 A90 90 0 0 1 242 8 L412 256 A340 340 0 0 1 8 256 Z";
+    const feto = `<g transform="translate(-48 -66) scale(.5)">
+      <path d="M-200 700 C300 676 760 690 1300 668 L1300 1400 L-200 1400Z" fill="#8a8a8a"/>
+      <path d="M-200 700 C300 676 760 690 1300 668" fill="none" stroke="#e6e6e6" stroke-width="5"/>
+      <path d="M-100 642 C330 664 560 666 1200 640" fill="none" stroke="#d8d8d8" stroke-width="4"/>
+      <g fill="none" stroke-linecap="round" stroke="#5a5a5a"><path d="M786 520 Q750 466 728 428" stroke-width="44"/><path d="M728 428 Q772 424 814 410" stroke-width="30"/></g>
+      <ellipse cx="828" cy="396" rx="13" ry="22" transform="rotate(-35 828 396)" fill="#626262"/>
+      <path d="${FETO}" fill="#7c7c7c"/>
+      <path d="M226 430 C216 370 248 306 310 284 C364 266 420 280 444 318 C458 342 452 372 426 392 C392 418 330 440 284 470 C256 470 234 456 226 430 Z" fill="#2c2c2c"/>
+      <ellipse cx="330" cy="380" rx="40" ry="26" fill="#4c4c4c"/>
+      <path d="M300 420 C330 440 370 438 396 418" fill="none" stroke="#616161" stroke-width="9" stroke-linecap="round"/>
+      <ellipse cx="636" cy="520" rx="34" ry="24" fill="#141414"/><ellipse cx="744" cy="566" rx="20" ry="16" fill="#141414"/>
+      <g stroke="#a8a8a8" stroke-width="5" stroke-linecap="round" opacity=".25" fill="none"><path d="M540 560 C548 530 556 504 566 484"/><path d="M572 564 C580 534 588 508 598 488"/><path d="M604 566 C612 536 620 512 630 492"/></g>
+      <g fill="none" stroke-linecap="round"><path d="M754 532 Q716 474 692 434" stroke="#868686" stroke-width="54"/><path d="M692 434 Q742 430 788 416" stroke="#8e8e8e" stroke-width="36"/></g>
+      <ellipse cx="802" cy="402" rx="15" ry="25" transform="rotate(-35 802 402)" fill="#989898"/>
+      <path d="M586 478 C602 498 626 502 640 490" fill="none" stroke="#a2a2a2" stroke-width="22" stroke-linecap="round"/>
+      <path d="M640 490 C642 468 610 448 576 440" fill="none" stroke="#a8a8a8" stroke-width="20" stroke-linecap="round"/>
+      <circle cx="570" cy="438" r="14" fill="#b0b0b0"/>
+      <g fill="none" stroke-linecap="round">
+        <path d="M214 452 C196 380 220 302 282 266 C334 238 398 238 448 266" stroke="#f2f2f2" stroke-width="10"/>
+        <path d="M448 264 C474 278 492 296 504 314" stroke="#e6e6e6" stroke-width="7"/>
+        <path d="M510 316 C518 320 526 324 532 328" stroke="#ffffff" stroke-width="7"/>
+        <path d="M452 362 C478 356 504 352 524 352" stroke="#dcdcdc" stroke-width="7"/>
+        <path d="M456 400 C482 404 506 404 524 398" stroke="#cdcdcd" stroke-width="6"/>
+        <path d="M478 574 C560 584 650 588 750 578" stroke="#e8e8e8" stroke-width="10" stroke-dasharray="14 9"/>
+      </g>
+      <path d="M286 534 C320 548 380 570 460 596 C380 588 316 566 286 540 Z" fill="#000"/>
+      <path d="M286 534 C320 548 380 570 460 596" fill="none" stroke="#a6a6a6" stroke-width="3"/>
+      <path d="M252 522 C270 536 284 546 296 552 C340 580 392 596 448 606 C480 612 520 616 560 618 C640 622 700 620 750 612" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+    </g>`;
+    add("Translucência nucal aumentada", U.preto(
+      `<defs><clipPath id="tnleque"><path d="${LEQUE}"/></clipPath></defs>` +
+      `<g clip-path="url(#tnleque)"><path d="${LEQUE}" fill="#0b0b0b"/>${feto}</g>` +
+      `<line x1="129.5" y1="209" x2="129.5" y2="217" stroke="#7fd3ff" stroke-width="1.5" stroke-dasharray="2 2"/><path d="M125.5 209h8M125.5 217h8" stroke="#7fd3ff" stroke-width="2"/>` +
+      U.seta(96,250,126,220) + U.txt(40,266,"TN 4,0 mm") + U.seta(258,60,218,98) + U.txt(262,56,"osso nasal") +
+      U.txt(10,22,"12s5d — CCN 64 mm")),
+      "Perfil fetal no corte sagital mediano, com medida da TN.");
+  })();
 
   // 13 Colo curto
   add("Colo curto", U.setor(
