@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulado TEGO — Escola de Ultrassonografia Toledo</title>
+<meta name="description" content="Simulado gratuito de ginecologia e obstetrícia no modelo da prova do TEGO, com correção comentada de cada alternativa.">
+<link rel="icon" type="image/png" sizes="32x32" href="marca/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="marca/favicon-64.png">
+<link rel="apple-touch-icon" href="marca/simbolo-192.png">
+<meta name="theme-color" content="#0D3832">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--verde:#0D3832;--verde2:#1F6A57;--off:#F2F0EA;--ouro:#C9A246;--ink:#14211e;--muted:#5a6762;--line:#dcd8cd;--pri-soft:#e3eee8;--ok:#1d7a4f;--ok-bg:#e4f3ea;--err:#b23b3b;--err-bg:#f8e6e4}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:Manrope,system-ui,"Segoe UI",sans-serif;background:var(--off);color:var(--ink);line-height:1.55;min-height:100vh}
+header{background:var(--verde);color:var(--off);position:sticky;top:0;z-index:5;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.topo{max-width:880px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:10px 18px}
+.topo img{width:40px;height:40px}
+.marca{display:flex;flex-direction:column;line-height:1.1}
+.marca small{font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+.marca b{font-size:19px;letter-spacing:.12em}
+.topo .dir{margin-left:auto;text-align:right;color:var(--ouro);font-weight:700;font-size:14px}
+.topo .dir span{display:block;color:var(--off);opacity:.8;font-weight:500;font-size:12px}
+main{max-width:880px;margin:0 auto;padding:22px 18px 80px;position:relative;z-index:1}
+body.inicio::after{content:"";position:fixed;left:50%;bottom:3vh;transform:translateX(-50%);width:min(92vw,900px);aspect-ratio:2000/720;background:url("marca/logotipo-horizontal.png") center/contain no-repeat;opacity:.07;pointer-events:none;z-index:0}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;color:var(--verde);line-height:1.15;margin:.2em 0 .4em}
+h1{font-size:clamp(30px,5vw,42px)}
+h2{font-size:26px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;margin:0 0 18px;box-shadow:0 1px 3px rgba(13,56,50,.05)}
+.lead{color:var(--muted);font-size:16px;margin:0 0 6px}
+.faixa{height:4px;width:70px;background:var(--ouro);border-radius:2px;margin:6px 0 16px}
+.escolha{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+.area{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--off)}
+.area h3{margin:0 0 4px;font-size:15px;color:var(--verde2);text-transform:uppercase;letter-spacing:.06em}
+.area p{margin:0 0 12px;color:var(--muted);font-size:13px}
+.passo{display:flex;align-items:center;gap:10px}
+.passo button{width:44px;height:44px;border-radius:12px;border:1px solid var(--verde2);background:#fff;color:var(--verde2);font-size:22px;font-weight:700;cursor:pointer}
+.passo button:hover{background:var(--pri-soft)}
+.passo output{min-width:48px;text-align:center;font-size:30px;font-weight:800;color:var(--verde)}
+.passo .de{color:var(--muted);font-size:13px}
+input[type=range]{width:100%;accent-color:var(--verde2);margin-top:10px}
+.opcoes{display:flex;flex-wrap:wrap;gap:10px 22px;margin:4px 0 18px;font-size:14px}
+.opcoes label{display:flex;align-items:center;gap:8px;cursor:pointer}
+.opcoes input{accent-color:var(--verde2);width:18px;height:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:14px 22px;font:700 16px Manrope,sans-serif;cursor:pointer;background:var(--verde2);color:#fff;transition:filter .15s}
+.btn:hover{filter:brightness(1.1)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ouro{background:var(--ouro);color:var(--verde)}
+.btn.claro{background:#fff;color:var(--verde2);border:1px solid var(--verde2)}
+.total{font-weight:700;color:var(--verde)}
+.barra{position:sticky;top:60px;z-index:4;background:var(--off);padding:10px 0 8px;margin:-6px 0 12px}
+.barra .linha{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);font-weight:600;margin-bottom:6px}
+.prog{height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--verde2),var(--ouro));width:0;transition:width .25s}
+.q .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.tag{font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;padding:4px 10px;border-radius:20px}
+.tag.go{background:#efe6f3;color:#6b3a80}
+.tag.ob{background:var(--pri-soft);color:var(--verde2)}
+.tag.tema{background:var(--off);color:var(--muted);border:1px solid var(--line)}
+.num{font-family:"Cormorant Garamond",serif;font-size:22px;font-weight:700;color:var(--ouro);margin-right:4px}
+.enun{font-size:16px;margin:0 0 14px}
+.alts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.alt{display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;cursor:pointer;background:#fff;transition:border-color .15s,background .15s;font-size:15px}
+.alt:hover{border-color:var(--verde2)}
+.alt .l{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;background:var(--off);color:var(--verde);border:1px solid var(--line)}
+.alt.marcada{border-color:var(--verde2);background:var(--pri-soft)}
+.alt.marcada .l{background:var(--verde2);color:#fff;border-color:var(--verde2)}
+.corrigida .alt{cursor:default}
+.corrigida .alt:hover{border-color:var(--line)}
+.alt.certa{border-color:var(--ok);background:var(--ok-bg)}
+.alt.certa .l{background:var(--ok);color:#fff;border-color:var(--ok)}
+.alt.errada{border-color:var(--err);background:var(--err-bg)}
+.alt.errada .l{background:var(--err);color:#fff;border-color:var(--err)}
+.alt .txt{flex:1}
+.exp{display:block;margin-top:7px;font-size:13.5px;color:#33423e;border-top:1px dashed var(--line);padding-top:7px}
+.exp b{color:var(--ok)}
+.alt.errada .exp b,.exp b.n{color:var(--err)}
+.coment{margin-top:14px;background:var(--off);border-left:4px solid var(--ouro);border-radius:0 10px 10px 0;padding:12px 14px;font-size:14px}
+.coment strong{color:var(--verde)}
+.res-q{font-weight:700;font-size:14px;margin:0 0 8px}
+.res-q.ok{color:var(--ok)}.res-q.no{color:var(--err)}.res-q.br{color:var(--muted)}
+.rodape-q{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;margin-top:8px}
+.placar{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0 6px}
+.placar div{background:var(--off);border-radius:12px;padding:14px;text-align:center}
+.placar b{display:block;font-size:30px;color:var(--verde);font-weight:800}
+.placar span{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.filtros{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+.filtros button{border:1px solid var(--line);background:#fff;border-radius:20px;padding:7px 14px;font:600 13px Manrope,sans-serif;cursor:pointer;color:var(--muted)}
+.filtros button.on{background:var(--verde);color:#fff;border-color:var(--verde)}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:10px 18px 30px;position:relative;z-index:1}
+.oculto{display:none!important}
+@media (max-width:620px){.escolha{grid-template-columns:1fr}.topo .dir{display:none}.card{padding:17px}.placar b{font-size:24px}.barra{top:60px}}
+</style>
+</head>
+<body class="inicio">
+<header><div class="topo">
+  <img src="marca/simbolo-192.png" alt="">
+  <div class="marca"><small>Escola de Ultrassonografia</small><b>TOLEDO</b></div>
+  <div class="dir">Simulado TEGO<span>Ginecologia e Obstetrícia</span></div>
+</div></header>
+<main id="app"></main>
+<footer>Escola de Ultrassonografia Toledo · Questões autorais no modelo da prova do TEGO, para fins de estudo.</footer>
+
+<script>
+/* ===================== BANCO DE QUESTÕES ===================== */
+const BANCO = [
+/* -------- GINECOLOGIA -------- */
+{area:"GO",tema:"Síndrome dos ovários policísticos",
+enun:"Mulher de 24 anos procura atendimento por ciclos menstruais a cada 45–60 dias desde a menarca e hirsutismo progressivo (escore de Ferriman-Gallwey 14). TSH, prolactina e 17-OH-progesterona estão normais e a gravidez foi excluída. A ultrassonografia transvaginal mostra ovários de 7 mL cada, com 9 folículos por ovário. Em relação ao diagnóstico, é correto afirmar:",
+alts:[
+ {t:"O diagnóstico de síndrome dos ovários policísticos está estabelecido, mesmo com ovários de aspecto normal à ultrassonografia.",ok:1,
+  e:"Pelos critérios de Rotterdam, mantidos na diretriz internacional de 2023, bastam 2 de 3 critérios: disfunção ovulatória, hiperandrogenismo clínico ou laboratorial e morfologia ovariana policística. A paciente tem oligomenorreia e hirsutismo, e as causas que imitam a síndrome foram afastadas (tireoide, prolactina, hiperplasia adrenal congênita). A ultrassonografia não é obrigatória nesse cenário."},
+ {t:"O diagnóstico não pode ser feito, pois a morfologia ovariana policística é critério obrigatório.",ok:0,
+  e:"A morfologia policística é só um dos três critérios e não é obrigatória. Exigir o ultrassom seria aplicar um critério que não existe. A diretriz de 2023 dispensa a ultrassonografia quando já há disfunção ovulatória e hiperandrogenismo."},
+ {t:"Deve-se dosar o hormônio antimülleriano, pois ele é necessário para confirmar o diagnóstico.",ok:0,
+  e:"Na diretriz de 2023, o antimülleriano pode substituir a ultrassonografia como critério de morfologia ovariana em adultas, mas não é necessário quando os outros dois critérios já estão presentes. Também não é usado isoladamente para confirmar o diagnóstico."},
+ {t:"Os ovários preenchem o critério morfológico, pois o volume ovariano acima de 5 mL já define ovário policístico.",ok:0,
+  e:"O critério morfológico atual é ter 20 ou mais folículos de 2 a 9 mm em pelo menos um ovário, com transdutor de 8 MHz ou mais, ou volume ovariano de 10 mL ou mais. Com 7 mL e 9 folículos, os ovários são morfologicamente normais."},
+ {t:"O hirsutismo só pode ser considerado critério se houver testosterona total elevada.",ok:0,
+  e:"O hiperandrogenismo pode ser clínico (hirsutismo, acne, alopecia androgênica) ou bioquímico. O hirsutismo clínico já preenche o critério, mesmo com testosterona normal."}
+],
+com:"Rotterdam (2 de 3) depois de excluir outras causas. Pela diretriz de 2023, o ovário é policístico com 20 ou mais folículos ou volume de 10 mL ou mais. A ultrassonografia é dispensável se já houver disfunção ovulatória com hiperandrogenismo."},
+
+{area:"GO",tema:"Sangramento pós-menopausa",
+enun:"Mulher de 62 anos, na menopausa há 11 anos e sem terapia hormonal, relata um único episódio de sangramento vaginal discreto. O exame especular não mostra lesões. A ultrassonografia transvaginal mostra endométrio linear, homogêneo, com espessura de 3 mm e eco endometrial bem visualizado. A conduta mais adequada é:",
+alts:[
+ {t:"Histeroscopia com biópsia dirigida imediata, pois todo sangramento pós-menopausa exige estudo histológico.",ok:0,
+  e:"Em mulheres sem terapia hormonal, o endométrio de 4 mm ou menos, bem visualizado, tem valor preditivo negativo acima de 99% para câncer de endométrio. A investigação invasiva é reservada para endométrio espessado, mal visualizado ou sangramento persistente ou recorrente."},
+ {t:"Conduta expectante com orientação: se o sangramento se repetir, investigar com histeroscopia e biópsia.",ok:1,
+  e:"Endométrio de 4 mm ou menos, homogêneo e bem caracterizado, em episódio único sem terapia hormonal, tem risco muito baixo de neoplasia. O ACOG aceita acompanhar clinicamente. Sangramento persistente ou recorrente indica estudo histológico, qualquer que seja a espessura."},
+ {t:"Curetagem uterina fracionada, por ser o padrão-ouro diagnóstico.",ok:0,
+  e:"A curetagem às cegas não é padrão-ouro: pode deixar de amostrar lesões focais e foi substituída pela histeroscopia com biópsia dirigida. Além disso, neste caso não há indicação de amostragem."},
+ {t:"Repetir a ultrassonografia em 1 semana para confirmar a espessura.",ok:0,
+  e:"Não há motivo para repetir o exame a curto prazo. A medida foi adequada, com eco bem visualizado. A conduta depende da evolução clínica (recorrência do sangramento), não de reavaliação ultrassonográfica precoce."},
+ {t:"Iniciar progestagênio contínuo por 3 meses e reavaliar.",ok:0,
+  e:"Tratar com hormônio, sem diagnóstico e sem hiperplasia demonstrada, não é indicado. Poderia mascarar uma doença e não trata a causa mais provável, que é a atrofia."}
+],
+com:"Ponto de corte de 4 mm na pós-menopausa sem terapia hormonal. Se o eco endometrial não for bem visualizado, ou se o sangramento persistir ou se repetir, investigar com histeroscopia e biópsia."},
+
+{area:"GO",tema:"Miomas — classificação FIGO",
+enun:"Mulher de 38 anos com sangramento uterino aumentado. A ultrassonografia transvaginal com histerossonografia mostra mioma de 2,8 cm que toca a cavidade endometrial e a deforma. Cerca de 30% do volume do nódulo está dentro da cavidade e 70% no miométrio, e a margem até a serosa é de 6 mm. Pela classificação da FIGO, esse mioma é do tipo:",
+alts:[
+ {t:"Tipo 0.",ok:0,e:"O tipo 0 é o mioma submucoso pediculado, totalmente intracavitário. Aqui a maior parte do nódulo está no miométrio."},
+ {t:"Tipo 1.",ok:0,e:"O tipo 1 é submucoso com menos de 50% de componente intramural, ou seja, a maior parte fica na cavidade. Neste caso só 30% está na cavidade."},
+ {t:"Tipo 2.",ok:1,e:"O tipo 2 é submucoso com 50% ou mais de componente intramural. Com 70% no miométrio e deformação da cavidade, é tipo 2. Essa classificação orienta a cirurgia: tipos 0 e 1 costumam ser ressecados em um tempo por histeroscopia, e o tipo 2 é mais complexo e pode exigir dois tempos."},
+ {t:"Tipo 3.",ok:0,e:"O tipo 3 é 100% intramural e encosta no endométrio sem invadir ou deformar a cavidade. Neste caso há componente intracavitário."},
+ {t:"Tipo 2-5.",ok:0,e:"A classificação híbrida 2-5 é para o mioma transmural, submucoso e subseroso ao mesmo tempo, que vai do endométrio à serosa. Aqui existe margem de 6 mm até a serosa."}
+],
+com:"FIGO: 0 pediculado intracavitário; 1 menos de 50% intramural; 2 50% ou mais intramural; 3 encosta no endométrio; 4 intramural; 5 e 6 subserosos; 7 subseroso pediculado; 8 outros, como o cervical."},
+
+{area:"GO",tema:"Adenomiose × mioma",
+enun:"Mulher de 41 anos com dismenorreia progressiva e sangramento aumentado. A ultrassonografia transvaginal mostra útero globoso com lesão miometrial na parede posterior. Pelos critérios do grupo MUSA, qual achado favorece adenomiose em vez de leiomioma?",
+alts:[
+ {t:"Lesão bem delimitada, com sombras acústicas nas bordas e vascularização circunferencial ao Doppler.",ok:0,
+  e:"Contorno bem definido, sombras de borda e vasos contornando a lesão (padrão circunferencial) são típicos do leiomioma, que tem pseudocápsula."},
+ {t:"Vasos atravessando a lesão (vascularização translesional) ao Doppler colorido.",ok:1,
+  e:"Na adenomiose, os vasos atravessam a área acometida perpendicularmente à cavidade, sem desviar. É um dos critérios MUSA que mais ajuda a diferenciar de mioma, junto com espessamento assimétrico das paredes, cistos miometriais, ilhas hiperecogênicas, sombras em leque, linhas e brotos subendometriais e zona juncional irregular."},
+ {t:"Nódulo hipoecoico arredondado que desloca o endométrio, com efeito de massa.",ok:0,
+  e:"Lesão arredondada com efeito de massa, que desloca a cavidade, sugere mioma. A adenomiose costuma deixar o útero globoso, sem efeito de massa bem definido."},
+ {t:"Calcificações grosseiras periféricas, em casca de ovo.",ok:0,
+  e:"Calcificações grosseiras são típicas de mioma em degeneração, sobretudo na pós-menopausa. Não são critério de adenomiose."},
+ {t:"Contorno uterino lobulado com nódulos subserosos.",ok:0,
+  e:"Contorno lobulado por nódulos subserosos indica miomatose. A adenomiose costuma manter o contorno externo regular, com útero aumentado e globoso."}
+],
+com:"Adenomiose pelo MUSA: assimetria das paredes, cistos, ilhas hiperecogênicas, sombras em leque, linhas e brotos subendometriais, zona juncional irregular e vasos translesionais. Mioma: bem delimitado, sombras de borda e vasos circunferenciais."},
+
+{area:"GO",tema:"Massa anexial — regras simples IOTA",
+enun:"Mulher de 58 anos, na pós-menopausa, com aumento do volume abdominal. A ultrassonografia transvaginal mostra massa anexial direita de 11 cm, multilocular-sólida, com septos irregulares e componente sólido de contorno irregular, Doppler com escore de cor 3 e ascite moderada. Aplicando as regras simples da IOTA, a classificação e a conduta corretas são:",
+alts:[
+ {t:"Inconclusiva, pois há características benignas e malignas; repetir o exame em 6 semanas.",ok:0,
+  e:"Para ser inconclusiva, a massa precisaria ter ao mesmo tempo características B (benignas) e M (malignas), ou nenhuma delas. Aqui só há características M. Repetir o exame em 6 semanas atrasaria o tratamento de uma provável neoplasia."},
+ {t:"Maligna; encaminhar para avaliação e cirurgia por equipe de ginecologia oncológica.",ok:1,
+  e:"Há pelo menos duas características M: M1 (tumor sólido irregular), M2 (ascite) e possivelmente M4 (multilocular-sólido irregular de 10 cm ou mais). Sem nenhuma característica B, a massa é classificada como maligna. Operar com equipe oncológica melhora o estadiamento e a sobrevida."},
+ {t:"Benigna, por ser multilocular, o que exclui neoplasia.",ok:0,
+  e:"A característica benigna B4 é o tumor multilocular de paredes lisas com menos de 10 cm. Esta massa é irregular, tem componente sólido e mede 11 cm, o que corresponde ao M4."},
+ {t:"Maligna apenas se o CA-125 estiver acima de 35 U/mL; dosar antes de decidir.",ok:0,
+  e:"As regras simples são só ultrassonográficas e não dependem do CA-125. O marcador ajuda no planejamento (por exemplo, em modelos como ADNEX e RMI), mas não muda a classificação nem atrasa o encaminhamento."},
+ {t:"Provável endometrioma; tratar com dienogeste e reavaliar em 3 meses.",ok:0,
+  e:"O endometrioma típico é unilocular, com conteúdo em vidro fosco, sem componente sólido vascularizado, e é raro na pós-menopausa. A descrição é de lesão sólido-cística complexa com ascite."}
+],
+com:"IOTA B: unilocular; sólido menor que 7 mm; sombras; multilocular liso menor que 10 cm; sem fluxo. IOTA M: sólido irregular; ascite; 4 ou mais papilas; multilocular-sólido irregular de 10 cm ou mais; fluxo muito intenso."},
+
+{area:"GO",tema:"Endometrioma",
+enun:"Mulher de 30 anos com dismenorreia intensa e dispareunia de profundidade. A ultrassonografia transvaginal mostra cisto ovariano esquerdo de 4,2 cm, unilocular, com paredes regulares e conteúdo homogêneo de ecos finos de baixa amplitude (vidro fosco). Não há componente sólido nem fluxo interno ao Doppler, e o cisto persiste sem mudança após 2 ciclos. O diagnóstico mais provável é:",
+alts:[
+ {t:"Cisto hemorrágico.",ok:0,
+  e:"O cisto hemorrágico tem padrão reticular (em rendilhado) ou coágulo retrátil, de contorno côncavo e sem fluxo, e costuma desaparecer em 6 a 12 semanas. A persistência por 2 ciclos com vidro fosco homogêneo favorece endometrioma."},
+ {t:"Teratoma cístico maduro (cisto dermoide).",ok:0,
+  e:"O dermoide tem nódulo hiperecogênico com sombra (Rokitansky), linhas e pontos hiperecogênicos (malha dermoide) e níveis gordura-líquido. Não é o padrão de vidro fosco homogêneo."},
+ {t:"Endometrioma.",ok:1,
+  e:"O cisto unilocular com ecos de baixa amplitude em vidro fosco, na pré-menopausa e persistente, é o padrão clássico. A clínica de dismenorreia e dispareunia de profundidade reforça o diagnóstico. Pelo O-RADS US, o endometrioma típico com menos de 10 cm é categoria 2 (quase certamente benigno). Vale procurar endometriose profunda (septo retovaginal, ligamentos uterossacros, retossigmoide)."},
+ {t:"Cistoadenoma mucinoso.",ok:0,
+  e:"O cistoadenoma mucinoso costuma ser grande e multilocular, com lóculos de conteúdo diferente (aspecto em vitral). Não combina com cisto unilocular de 4 cm."},
+ {t:"Abscesso tubo-ovariano.",ok:0,
+  e:"O abscesso cursa com febre, dor pélvica aguda e leucocitose. À ultrassonografia, a massa é complexa e mal delimitada, com paredes espessas e hipervascularizadas. Não combina com cisto de paredes regulares em paciente sem sinais infecciosos."}
+],
+com:"Vidro fosco homogêneo, unilocular, na pré-menopausa: endometrioma. Rendilhado ou coágulo retrátil que some: hemorrágico. Rokitansky, malha e sombra: dermoide."},
+
+{area:"GO",tema:"Gravidez ectópica",
+enun:"Mulher de 27 anos com atraso menstrual de 6 semanas e dor discreta em fossa ilíaca direita. Está hemodinamicamente estável. O β-hCG é de 1.800 mUI/mL. A ultrassonografia transvaginal mostra útero vazio, massa anexial direita de 2,5 cm, separada do ovário, com anel hiperecogênico sem embrião, e pequena quantidade de líquido anecoico no fundo de saco. Após 48 h, o β-hCG é de 1.950 mUI/mL. A melhor conduta é:",
+alts:[
+ {t:"Conduta expectante, pois o β-hCG está abaixo de 2.000 mUI/mL.",ok:0,
+  e:"A conduta expectante é para β-hCG baixo (em geral abaixo de 1.000 a 1.500) e em queda espontânea. Aqui o valor está em platô (subiu cerca de 8%), o que indica trofoblasto ativo."},
+ {t:"Metotrexato sistêmico (50 mg/m² IM) com β-hCG nos dias 4 e 7.",ok:1,
+  e:"A paciente preenche os critérios para tratamento clínico: estável, sem rotura, β-hCG abaixo de 5.000, massa menor que 3,5 cm sem atividade cardíaca embrionária e pouco líquido livre. No protocolo de dose única, espera-se queda de 15% ou mais entre os dias 4 e 7. É preciso confirmar função hepática e renal e hemograma normais."},
+ {t:"Laparotomia exploradora de urgência.",ok:0,
+  e:"A cirurgia de urgência, de preferência por laparoscopia, é para instabilidade hemodinâmica, sinais de rotura ou hemoperitônio volumoso. Nada disso está presente."},
+ {t:"Aspiração uterina para afastar gravidez intrauterina inviável.",ok:0,
+  e:"Com β-hCG acima da zona discriminatória, útero vazio e massa anexial típica (anel tubário), o diagnóstico de ectópica está firmado. A aspiração não trata a ectópica e só atrasa o tratamento."},
+ {t:"Repetir o ultrassom em 7 dias, pois o líquido livre contraindica o metotrexato.",ok:0,
+  e:"Pouco líquido anecoico no fundo de saco não contraindica o tratamento clínico. A contraindicação é o hemoperitônio volumoso ou a rotura. Esperar 7 dias aumenta o risco de rotura."}
+],
+com:"Metotrexato: estável, sem rotura, β-hCG abaixo de 5.000, massa menor que 3,5 cm, sem batimento cardíaco embrionário e exames laboratoriais normais. Cirurgia se houver instabilidade, rotura ou falha do tratamento."},
+
+{area:"GO",tema:"Hidrossalpinge",
+enun:"Mulher de 33 anos com infertilidade há 2 anos e antecedente de doença inflamatória pélvica. A ultrassonografia transvaginal mostra estrutura anecoica alongada e tortuosa na região anexial esquerda, separada do ovário, com septos incompletos e pequenas projeções hiperecogênicas de 2 a 3 mm na parede (aspecto em contas de rosário). O diagnóstico e a implicação clínica corretos são:",
+alts:[
+ {t:"Cisto paraovariano; sem repercussão na fertilidade.",ok:0,
+  e:"O cisto paraovariano é redondo, unilocular e de parede fina, separado do ovário, sem septos incompletos e sem forma tubular. Não explica o quadro."},
+ {t:"Hidrossalpinge crônica; está associada a pior taxa de gestação na FIV, e a salpingectomia antes da FIV melhora os resultados.",ok:1,
+  e:"Estrutura tubular com septos incompletos (dobras da parede) e pequenas projeções murais (sinal das contas de rosário, das pregas endossalpingeas achatadas) caracteriza hidrossalpinge crônica. O líquido refluído para a cavidade é embriotóxico e reduz a implantação. A salpingectomia ou a oclusão tubária proximal antes da FIV aumenta as taxas de gestação."},
+ {t:"Cistoadenoma seroso multilocular; indicar ooforectomia.",ok:0,
+  e:"Na neoplasia multilocular os septos são completos e a lesão é arredondada, geralmente de origem ovariana. Aqui a estrutura é separada do ovário, tubular e com septos incompletos."},
+ {t:"Varizes pélvicas; confirmar com Doppler e indicar embolização.",ok:0,
+  e:"Varizes também são tubulares e tortuosas, mas têm fluxo venoso ao Doppler e não têm projeções murais. O antecedente de DIP e a infertilidade apontam para doença tubária."},
+ {t:"Cisto de inclusão peritoneal; tratar com anticoncepcional.",ok:0,
+  e:"O pseudocisto peritoneal se molda às estruturas pélvicas e envolve o ovário, que fica na borda ou dentro da coleção, em paciente com cirurgia ou inflamação prévia. Não tem forma tubular nem sinal de contas de rosário."}
+],
+com:"Septos incompletos e contas de rosário indicam hidrossalpinge crônica; a roda dentada indica salpingite aguda. Antes da FIV: salpingectomia ou oclusão proximal."},
+
+{area:"GO",tema:"Torção anexial",
+enun:"Adolescente de 16 anos com dor súbita e intensa em fossa ilíaca esquerda há 5 horas, acompanhada de náuseas e vômitos. A ultrassonografia mostra ovário esquerdo de 52 cm³ (o direito tem 8 cm³), com estroma edemaciado e folículos deslocados para a periferia, além de pedículo vascular espiralado. Ao Doppler, ainda há fluxo arterial no estroma. Sobre esse caso, é correto afirmar:",
+alts:[
+ {t:"A presença de fluxo arterial ao Doppler afasta torção, e a dor deve ser tratada clinicamente.",ok:0,
+  e:"Esse é o erro clássico. Na torção, o fluxo venoso é comprometido primeiro, e o fluxo arterial pode persistir, por obstrução parcial ou pelo duplo suprimento (artérias ovariana e uterina). O Doppler normal não exclui torção."},
+ {t:"O quadro é compatível com torção ovariana, e a conduta é laparoscopia de urgência com distorção e preservação do ovário.",ok:1,
+  e:"Ovário aumentado, assimétrico e edemaciado, com folículos periféricos e sinal do redemoinho no pedículo, junto com dor súbita e vômitos, é o quadro típico. O tratamento é a distorção laparoscópica, preservando o ovário mesmo que pareça escurecido, pois a função costuma se recuperar. A ooforectomia fica reservada para necrose franca."},
+ {t:"Deve-se fazer ooforectomia, pois um ovário torcido há mais de 4 horas é sempre inviável.",ok:0,
+  e:"Não há um tempo limite que defina inviabilidade. O aspecto escurecido no intraoperatório não prediz perda de função. A recomendação é distorcer e preservar, sobretudo em meninas e mulheres jovens."},
+ {t:"Deve-se fazer tomografia antes de qualquer conduta, para confirmar o diagnóstico.",ok:0,
+  e:"O diagnóstico é clínico e ultrassonográfico. Pedir outros exames atrasa a cirurgia e aumenta o risco de perder o ovário. Diante de forte suspeita, a laparoscopia é diagnóstica e terapêutica."},
+ {t:"Os folículos periféricos indicam síndrome dos ovários policísticos, que explica a dor.",ok:0,
+  e:"Na torção, o edema do estroma empurra os folículos para a periferia. É o sinal do colar de pérolas, comum na torção, e não indica SOP. A SOP não causa dor aguda."}
+],
+com:"Torção: ovário aumentado e edemaciado, folículos periféricos e sinal do redemoinho. O Doppler com fluxo não exclui. Laparoscopia com distorção e preservação do ovário."},
+
+{area:"GO",tema:"Malformações uterinas",
+enun:"Mulher de 29 anos com duas perdas gestacionais de segundo trimestre. A ultrassonografia tridimensional, no plano coronal, mostra contorno externo do fundo uterino com depressão de 3 mm e uma indentação interna de 16 mm que divide a cavidade, formando ângulo agudo (70°). O diagnóstico e a conduta mais adequados são:",
+alts:[
+ {t:"Útero bicorno; a correção cirúrgica é por metroplastia abdominal.",ok:0,
+  e:"No útero bicorno (bicorpóreo), o contorno externo do fundo tem depressão profunda: 1 cm ou mais pela ASRM, ou mais de 50% da espessura da parede pela ESHRE/ESGE. Aqui o contorno externo é praticamente normal (3 mm)."},
+ {t:"Útero septado; a septoplastia histeroscópica pode ser considerada, dado o antecedente de perdas.",ok:1,
+  e:"Fundo externo normal (depressão menor que 1 cm) e indentação interna de 1 cm ou mais com ângulo menor que 90° definem útero septado pela ASRM 2021, e também atende o critério da ESHRE/ESGE (indentação interna maior que 50% da espessura da parede). A ultrassonografia 3D coronal é o exame de escolha. Em mulheres com perdas de repetição, a septoplastia por histeroscopia é a opção cirúrgica."},
+ {t:"Útero arqueado; é uma variante da normalidade e não exige conduta.",ok:0,
+  e:"O útero arqueado tem indentação interna rasa (menos de 1 cm) e ângulo obtuso (90° ou mais). Com 16 mm e ângulo agudo, não é arqueado."},
+ {t:"Útero didelfo; recomenda-se cerclagem em todas as gestações.",ok:0,
+  e:"O útero didelfo tem dois corpos uterinos e dois colos completamente separados, quase sempre com septo vaginal. Aqui há um único corpo com cavidade dividida."},
+ {t:"Útero unicorno; não há tratamento cirúrgico.",ok:0,
+  e:"O útero unicorno tem uma única cavidade em forma de banana, desviada para um lado, com ou sem corno rudimentar. A imagem coronal descrita mostra cavidade dividida por septo."}
+],
+com:"ASRM 2021. Septado: fundo externo com depressão menor que 1 cm e indentação interna de 1 cm ou mais com ângulo menor que 90°. Bicorno: depressão externa de 1 cm ou mais. Arqueado: indentação interna menor que 1 cm e ângulo de 90° ou mais."},
+
+/* -------- OBSTETRÍCIA -------- */
+{area:"OB",tema:"Datação da gestação",
+enun:"Gestante com DUM certa e ciclos regulares, que pela DUM estaria com 12 semanas e 2 dias. A ultrassonografia mostra embrião único com CCN de 41 mm, que corresponde a 11 semanas e 0 dia. A conduta correta em relação à idade gestacional é:",
+alts:[
+ {t:"Manter a datação pela DUM, que é certa e confiável.",ok:0,
+  e:"Mesmo com DUM certa, a medida do CCN no primeiro trimestre é o método mais preciso, com erro de cerca de 5 a 7 dias. Diferenças maiores que o limite aceito pedem redatação."},
+ {t:"Redatar pela ultrassonografia, pois a diferença de 9 dias é maior que a tolerância de 7 dias aceita entre 9 e 13 semanas e 6 dias.",ok:1,
+  e:"Pelo ACOG e pela SMFM: antes de 9 semanas, redata-se se a diferença for maior que 5 dias; de 9 semanas a 13 semanas e 6 dias, se for maior que 7 dias. Com 9 dias de diferença, a idade gestacional passa a ser a do CCN, e a DPP é recalculada e não deve mais ser alterada por exames posteriores."},
+ {t:"Fazer a média entre a idade pela DUM e a idade pelo CCN.",ok:0,
+  e:"A média não tem respaldo e cria uma idade gestacional que não corresponde a nenhum dos dois métodos. Escolhe-se um deles segundo regras definidas."},
+ {t:"Repetir a ultrassonografia em 2 semanas e datar pela medida do diâmetro biparietal.",ok:0,
+  e:"A datação mais precisa é a do primeiro exame com CCN entre 7 e 14 semanas. Datar depois pelo DBP perde precisão. Uma vez estabelecida pelo CCN, a datação não deve ser mudada."},
+ {t:"Considerar restrição de crescimento precoce e iniciar AAS.",ok:0,
+  e:"No primeiro trimestre, a diferença entre a DUM e o CCN é atribuída a erro de datação (ovulação tardia), não a restrição de crescimento. O AAS é indicado por rastreamento de pré-eclâmpsia, não por essa diferença."}
+],
+com:"Redatar pelo CCN se a diferença for maior que 5 dias antes de 9 semanas, ou maior que 7 dias de 9 a 13 semanas e 6 dias. Datou pelo CCN, não se muda mais."},
+
+{area:"OB",tema:"Translucência nucal aumentada",
+enun:"Gestante de 31 anos com 12 semanas e 5 dias (CCN 64 mm). A translucência nucal mede 4,0 mm, com técnica adequada, e o osso nasal está presente. Os demais marcadores e a anatomia precoce são normais. A orientação mais adequada é:",
+alts:[
+ {t:"Aguardar o resultado do rastreamento combinado: se o risco for baixo, não é preciso fazer mais nada.",ok:0,
+  e:"TN de 3,5 mm ou mais (acima do percentil 99) é indicação independente de investigação, qualquer que seja o risco calculado. Além das aneuploidias, ela se associa a cardiopatias, síndromes gênicas (como Noonan) e displasias esqueléticas."},
+ {t:"Oferecer biópsia de vilo corial com microarray e programar morfológico detalhado e ecocardiografia fetal.",ok:1,
+  e:"Com TN de 3,5 mm ou mais, recomenda-se teste invasivo com microarranjo cromossômico, que detecta aneuploidias e microdeleções. Mesmo com cariótipo normal, a investigação continua com ultrassonografia morfológica precoce e de segundo trimestre e ecocardiografia fetal, pelo risco aumentado de cardiopatia. Se tudo for normal, o prognóstico é bom."},
+ {t:"Fazer NIPT e, se vier normal, dar alta do pré-natal de alto risco.",ok:0,
+  e:"O DNA fetal livre rastreia bem as trissomias comuns, mas não detecta a maioria das alterações associadas à TN aumentada (microdeleções, síndromes gênicas, cardiopatias). Por isso, com TN de 3,5 mm ou mais, prefere-se o teste invasivo."},
+ {t:"Repetir a medida em 2 semanas, pois a TN regride na maioria dos casos.",ok:0,
+  e:"A regressão da TN não diminui o risco de anomalias associadas. Repetir a medida só atrasa o diagnóstico."},
+ {t:"Indicar amniocentese imediata, pois é o único teste válido nessa idade gestacional.",ok:0,
+  e:"A amniocentese é feita a partir de 15 semanas. Com 12 semanas e 5 dias, o teste invasivo indicado é a biópsia de vilo corial, que pode ser feita de 11 a 14 semanas."}
+],
+com:"TN de 3,5 mm ou mais: teste invasivo (vilo corial com microarray), morfológico e ecocardiografia fetal, mesmo com risco calculado baixo ou NIPT normal."},
+
+{area:"OB",tema:"Colo curto",
+enun:"Primigesta de 22 semanas, assintomática, faz medida transvaginal do colo uterino no morfológico: comprimento de 18 mm, sem funil e sem sludge. Não há antecedente de parto prematuro. A conduta recomendada é:",
+alts:[
+ {t:"Cerclagem uterina, pelo colo de 25 mm ou menos.",ok:0,
+  e:"A cerclagem indicada pela ultrassonografia é para mulheres com parto prematuro espontâneo anterior e colo de 25 mm ou menos antes de 24 semanas. Em gestante sem esse antecedente, não melhorou os resultados de forma consistente."},
+ {t:"Progesterona vaginal (200 mg à noite) até 36 semanas e 6 dias.",ok:1,
+  e:"Na gestação única com colo de 20 mm ou menos (muitos protocolos usam 25 mm ou menos) antes de 24 semanas, a progesterona vaginal reduz em cerca de 40% o parto antes de 33 semanas e diminui a morbidade neonatal. Esse é o tratamento de primeira linha para colo curto sem antecedente de prematuridade."},
+ {t:"Repouso absoluto no leito até o termo.",ok:0,
+  e:"O repouso no leito não reduz a prematuridade e aumenta o risco de tromboembolismo, perda de massa óssea e muscular e sofrimento psicológico. Não é recomendado."},
+ {t:"Tocólise profilática com nifedipina e corticoide imediato.",ok:0,
+  e:"Não se faz tocólise sem trabalho de parto. O corticoide é indicado quando há risco de parto nos próximos 7 dias, entre 24 e 34 semanas. A paciente está com 22 semanas e assintomática."},
+ {t:"Conduta expectante, pois o colo curto só tem valor em gestantes com antecedente de prematuridade.",ok:0,
+  e:"O colo curto no segundo trimestre é o principal preditor isolado de parto prematuro também em nulíparas. É por isso que se faz a medida universal do colo no morfológico."}
+],
+com:"Colo curto sem antecedente: progesterona vaginal. Antecedente de parto prematuro com colo de 25 mm ou menos antes de 24 semanas: cerclagem (e progesterona)."},
+
+{area:"OB",tema:"Restrição de crescimento tardia",
+enun:"Gestante de 34 semanas faz ultrassonografia de rotina. O peso fetal estimado está no percentil 7, a circunferência abdominal no percentil 6, o IP da artéria umbilical é normal e a relação cérebro-placentária (RCP) está abaixo do percentil 5. Na ultrassonografia de 28 semanas, o feto estava no percentil 45. Pelo consenso Delphi, o diagnóstico é:",
+alts:[
+ {t:"Feto pequeno para a idade gestacional constitucional, pois o peso está acima do percentil 3 e a artéria umbilical é normal.",ok:0,
+  e:"O feto constitucionalmente pequeno cresce de forma estável em percentil baixo e tem Doppler normal. Aqui há queda de mais de 2 quartis (do percentil 45 para o 7) e RCP alterada, sinais de insuficiência placentária."},
+ {t:"Restrição de crescimento fetal tardia.",ok:1,
+  e:"Pelo Delphi, a partir de 32 semanas o diagnóstico é feito por CA ou PFE abaixo do percentil 3 isoladamente, ou por pelo menos 2 de 3 critérios: CA ou PFE abaixo do percentil 10; queda de mais de 2 quartis; RCP abaixo do percentil 5 ou IP da artéria umbilical acima do percentil 95. Aqui há os três. A conduta é vigilância com Doppler e cardiotocografia e parto em torno de 37 a 38 semanas, ou antes se houver piora."},
+ {t:"Restrição de crescimento fetal precoce.",ok:0,
+  e:"A forma precoce é a diagnosticada antes de 32 semanas. Tem fisiopatologia e Doppler diferentes, com alteração da artéria umbilical e progressão para o ducto venoso."},
+ {t:"Não há restrição, pois isso exige diástole zero ou reversa na artéria umbilical.",ok:0,
+  e:"Diástole ausente ou reversa é critério isolado só na restrição precoce. Na tardia, a artéria umbilical costuma ser normal, e a alteração aparece na redistribuição cerebral (RCP baixa)."},
+ {t:"Erro de datação; deve-se redatar a gestação pela biometria atual.",ok:0,
+  e:"Nunca se redata no terceiro trimestre. A datação vem do primeiro trimestre, e a mudança de percentil reflete um problema de crescimento, não de idade gestacional."}
+],
+com:"Delphi, 32 semanas ou mais: CA ou PFE abaixo do percentil 3, ou 2 de 3 entre CA ou PFE abaixo do percentil 10, queda de mais de 2 quartis e RCP abaixo do percentil 5 ou IP da umbilical acima do percentil 95."},
+
+{area:"OB",tema:"Doppler na restrição precoce",
+enun:"Gestante de 29 semanas com restrição de crescimento fetal precoce (PFE abaixo do percentil 3). O Doppler mostra diástole reversa na artéria umbilical, ducto venoso com IP abaixo do percentil 95 e onda a positiva. A cardiotocografia é normal. A conduta mais adequada é:",
+alts:[
+ {t:"Interromper imediatamente por cesárea, sem esperar o corticoide.",ok:0,
+  e:"Com ducto venoso e cardiotocografia normais, não há indicação de parto imediato. Há tempo para completar o corticoide, que reduz a morbimortalidade neonatal. O parto imediato fica para cardiotocografia alterada (por exemplo, baixa variabilidade ou desacelerações) ou ducto venoso com onda a ausente ou reversa."},
+ {t:"Internar, fazer corticoide e sulfato de magnésio para neuroproteção e programar o parto por volta de 30 semanas, antecipando se o ducto venoso ou a cardiotocografia se alterarem.",ok:1,
+  e:"A diástole reversa na artéria umbilical indica placentação muito comprometida. As diretrizes da ISUOG recomendam o parto por volta de 30 semanas nesse cenário (e por volta de 32 semanas se a diástole for ausente), após o corticoide e com magnésio abaixo de 32 semanas. A via costuma ser a cesárea. O ducto venoso e a cardiotocografia orientam a antecipação."},
+ {t:"Manter acompanhamento ambulatorial semanal até 34 semanas.",ok:0,
+  e:"Diástole reversa exige internação e vigilância diária, pelo risco de deterioração rápida e óbito fetal. Seguir no ambulatório até 34 semanas é inadequado."},
+ {t:"Iniciar AAS e heparina para melhorar a perfusão placentária e postergar o parto.",ok:0,
+  e:"O AAS tem papel preventivo quando começado antes de 16 semanas em gestantes de risco. Não reverte a insuficiência placentária já estabelecida, e a heparina não tem benefício comprovado na restrição de crescimento."},
+ {t:"Induzir o parto vaginal com misoprostol após o corticoide.",ok:0,
+  e:"Com diástole reversa, o feto tolera mal as contrações. A indução tem alto risco de sofrimento fetal, e a cesárea é a via preferida."}
+],
+com:"Artéria umbilical com diástole ausente: parto por volta de 32 semanas. Com diástole reversa: por volta de 30 semanas. Ducto venoso com onda a ausente ou reversa, ou cardiotocografia alterada: parto já. Corticoide e magnésio abaixo de 32 semanas."},
+
+{area:"OB",tema:"Aloimunização Rh",
+enun:"Gestante Rh negativo com Coombs indireto (anti-D) de 1:64 e filho anterior que precisou de exsanguineotransfusão. Com 26 semanas, o pico de velocidade sistólica da artéria cerebral média (PVS-ACM) é de 1,62 MoM. A conduta indicada é:",
+alts:[
+ {t:"Repetir o Doppler em 2 semanas, pois só valores acima de 2,0 MoM indicam anemia.",ok:0,
+  e:"O ponto de corte de anemia moderada a grave é 1,5 MoM (sensibilidade próxima de 100% e cerca de 12% de falsos-positivos). Com 1,62 MoM, esperar 2 semanas pode levar a hidropisia."},
+ {t:"Cordocentese com transfusão intrauterina se a anemia for confirmada.",ok:1,
+  e:"PVS-ACM acima de 1,5 MoM sugere anemia fetal moderada a grave. A cordocentese mede a hemoglobina fetal e permite transfusão intrauterina no mesmo procedimento, que é o tratamento de escolha antes de cerca de 34 a 35 semanas."},
+ {t:"Fazer imunoglobulina anti-D agora para reduzir os anticorpos.",ok:0,
+  e:"A imunoglobulina anti-D é profilaxia para gestantes não sensibilizadas. Em quem já tem anti-D, não tem efeito e não reduz a hemólise."},
+ {t:"Interromper a gestação imediatamente por cesárea.",ok:0,
+  e:"Com 26 semanas, a prematuridade extrema traria riscos maiores que o tratamento intrauterino. A transfusão permite prolongar a gestação com segurança."},
+ {t:"Fazer amniocentese seriada com curva de Liley (ΔDO450).",ok:0,
+  e:"A espectrofotometria do líquido amniótico foi substituída pelo Doppler da ACM, que não é invasivo e é mais preciso. Não se usa mais na prática atual."}
+],
+com:"PVS-ACM acima de 1,5 MoM: cordocentese e transfusão intrauterina. Acompanhar com Doppler a cada 1 a 2 semanas a partir de 16 a 18 semanas nas gestantes sensibilizadas acima do título crítico."},
+
+{area:"OB",tema:"Placenta baixa",
+enun:"No morfológico de 21 semanas, a ultrassonografia transvaginal mostra a borda inferior da placenta a 12 mm do orifício interno do colo, sem recobri-lo. A gestante não tem cesárea prévia e não teve sangramento. A descrição e o seguimento corretos são:",
+alts:[
+ {t:"Placenta prévia total; programar cesárea com 36 a 37 semanas.",ok:0,
+  e:"A placenta prévia é a que recobre o orifício interno. Com a borda a 12 mm do orifício, sem recobri-lo, trata-se de placenta baixa. Além disso, o diagnóstico definitivo só é feito no terceiro trimestre."},
+ {t:"Placenta de inserção baixa; repetir a ultrassonografia transvaginal com cerca de 32 semanas.",ok:1,
+  e:"Borda placentária a menos de 20 mm do orifício interno, sem recobri-lo, é placenta baixa. Com o crescimento do segmento inferior, a maioria se afasta do orifício. Por isso se reavalia por via transvaginal com cerca de 32 semanas (e com 36 semanas se persistir). A via de parto é decidida então, em geral com cesárea se a distância continuar abaixo de 20 mm."},
+ {t:"Placenta normalmente inserida; não é necessário seguimento.",ok:0,
+  e:"Menos de 20 mm do orifício interno é placenta baixa e exige reavaliação. Sem seguimento, uma placenta que continue baixa pode causar hemorragia no trabalho de parto."},
+ {t:"Indicar repouso absoluto e abstinência sexual até o termo, pelo risco de hemorragia.",ok:0,
+  e:"Em placenta baixa assintomática no segundo trimestre, não há evidência de benefício do repouso. As orientações são reavaliar e procurar atendimento se houver sangramento."},
+ {t:"Fazer ressonância magnética para afastar acretismo.",ok:0,
+  e:"O principal fator de risco para acretismo é placenta prévia ou baixa com cesárea anterior. Sem cesárea e sem sinais ultrassonográficos de invasão, a ressonância não está indicada."}
+],
+com:"Placenta prévia recobre o orifício interno; placenta baixa fica a menos de 20 mm dele. Reavaliar por via transvaginal com cerca de 32 semanas."},
+
+{area:"OB",tema:"Espectro do acretismo placentário",
+enun:"Gestante de 31 semanas, com duas cesáreas anteriores, tem placenta prévia anterior. Qual conjunto de achados ultrassonográficos é sugestivo de espectro do acretismo placentário?",
+alts:[
+ {t:"Placenta homogênea, zona hipoecoica retroplacentária preservada e interface útero-bexiga regular.",ok:0,
+  e:"Esses achados são normais. A preservação da zona hipoecoica (clear zone) e da interface útero-bexiga tem alto valor preditivo negativo para acretismo."},
+ {t:"Perda da zona hipoecoica retroplacentária, lacunas placentárias numerosas e irregulares, interrupção da linha vesical e hipervascularização útero-vesical ao Doppler.",ok:1,
+  e:"Esses são sinais típicos do espectro do acretismo descritos pelo consenso EW-AIP: perda da zona hipoecoica, lacunas (aspecto de queijo suíço, com fluxo turbulento), interrupção da parede vesical, miométrio adelgaçado com menos de 1 mm, protrusão placentária e vasos que fazem ponte até a bexiga. Diante disso, o parto deve ser planejado em centro de referência."},
+ {t:"Placenta espessa, maior que 4 cm, com calcificações grau III de Grannum.",ok:0,
+  e:"Espessura e calcificações placentárias não são critérios de acretismo. As calcificações refletem maturação placentária."},
+ {t:"Hematoma retroplacentário com descolamento de 30% da área placentária.",ok:0,
+  e:"O hematoma retroplacentário corresponde a descolamento prematuro, uma entidade diferente. No acretismo, o problema é a invasão do miométrio, não o descolamento."},
+ {t:"Lagos venosos subcoriônicos isolados com fluxo lento.",ok:0,
+  e:"Lagos venosos (lagos subcoriônicos) com fluxo lento são achados benignos e frequentes. As lacunas do acretismo são numerosas, irregulares, intraplacentárias e com fluxo arterial turbulento."}
+],
+com:"Prévia ou baixa com cesárea anterior: pesquisar acretismo. Sinais: perda da zona hipoecoica, lacunas, interrupção da linha vesical, hipervascularização útero-vesical, vasos em ponte e protrusão placentária."},
+
+{area:"OB",tema:"Gestação gemelar — corionicidade",
+enun:"Gestação gemelar de 12 semanas. Na ultrassonografia, a membrana interamniótica é fina e se insere na placenta formando um ângulo reto, sem projeção de tecido placentário entre as membranas. Há uma única massa placentária. O diagnóstico e o seguimento corretos são:",
+alts:[
+ {t:"Dicoriônica diamniótica; ultrassonografia a cada 4 semanas.",ok:0,
+  e:"Na gestação dicoriônica, há projeção triangular de tecido coriônico entre as membranas (sinal do lambda ou twin peak), e a membrana é espessa. Uma única massa placentária não exclui dicorionicidade (placentas fundidas), mas o sinal do T define monocorionicidade."},
+ {t:"Monocoriônica diamniótica; ultrassonografia a cada 2 semanas a partir de 16 semanas, para rastrear transfusão feto-fetal (TFF) e TAPS.",ok:1,
+  e:"O sinal do T (membrana fina inserida em ângulo reto, sem tecido placentário interposto) caracteriza gestação monocoriônica diamniótica, e é mais confiável entre 11 e 14 semanas. Pela ISUOG, o seguimento é quinzenal a partir de 16 semanas, com maior bolsão vertical, bexigas, Doppler da artéria umbilical e PVS-ACM para TAPS, pelo risco de TFF (10 a 15%), TAPS e restrição seletiva."},
+ {t:"Monocoriônica monoamniótica; internar com 24 semanas.",ok:0,
+  e:"Na gestação monoamniótica não há membrana entre os fetos, e os cordões costumam estar entrelaçados. Aqui a membrana interamniótica é visível, então há dois âmnios."},
+ {t:"A corionicidade só pode ser definida no segundo trimestre.",ok:0,
+  e:"Ao contrário: o primeiro trimestre (11 a 14 semanas) é o melhor momento para definir a corionicidade. Depois disso, os sinais do lambda e do T ficam menos nítidos."},
+ {t:"Dicoriônica, pois a placenta única exclui monocorionicidade.",ok:0,
+  e:"A afirmação inverte a lógica. Placenta única pode ser monocoriônica ou dicoriônica com placentas fundidas. O que define a corionicidade é o sinal da membrana, não o número de massas placentárias."}
+],
+com:"Sinal do lambda: dicoriônica. Sinal do T: monocoriônica diamniótica, com ultrassonografia a cada 2 semanas a partir de 16 semanas (TFF, TAPS, restrição seletiva). Definir entre 11 e 14 semanas."},
+
+{area:"OB",tema:"Espinha bífida aberta",
+enun:"No morfológico de 21 semanas, observam-se: crânio com concavidade bilateral dos ossos frontais, cerebelo curvado em forma de banana com cisterna magna obliterada e ventrículos laterais com átrio de 12 mm. O diagnóstico mais provável é:",
+alts:[
+ {t:"Malformação de Dandy-Walker.",ok:0,
+  e:"No Dandy-Walker, a fossa posterior está aumentada, com dilatação cística do quarto ventrículo e agenesia ou hipoplasia do vermis. A cisterna magna está ampliada, não obliterada."},
+ {t:"Espinha bífida aberta (mielomeningocele) com malformação de Chiari II.",ok:1,
+  e:"Sinal do limão (concavidade frontal), sinal da banana (cerebelo herniado para o forame magno, com cisterna magna obliterada) e ventriculomegalia são os sinais cranianos da espinha bífida aberta, com sensibilidade acima de 95%. Deve-se examinar toda a coluna nos planos sagital, coronal e axial para localizar o nível da lesão. A cirurgia fetal (antes de 26 semanas, critérios MOMS) melhora o prognóstico motor e reduz a necessidade de derivação."},
+ {t:"Encefalocele occipital.",ok:0,
+  e:"Na encefalocele, há falha óssea no crânio com herniação de meninges e tecido cerebral, geralmente occipital. Os sinais do limão e da banana são típicos de defeito espinhal aberto."},
+ {t:"Holoprosencefalia alobar.",ok:0,
+  e:"Na holoprosencefalia alobar, há um ventrículo único, tálamos fundidos e ausência da foice e da linha média, muitas vezes com alterações faciais (ciclopia, probóscide). Não cursa com sinal do limão nem da banana."},
+ {t:"Espinha bífida fechada (oculta), sem repercussão intracraniana.",ok:0,
+  e:"Nos defeitos fechados, recobertos por pele, não há perda de líquor nem herniação do cerebelo, e os sinais cranianos estão ausentes. Os sinais do limão e da banana indicam defeito aberto."}
+],
+com:"Limão, banana, cisterna magna obliterada e ventriculomegalia: espinha bífida aberta com Chiari II. Examinar a coluna inteira e discutir a cirurgia fetal antes de 26 semanas."}
+];
+
+/* ===================== APP ===================== */
+const $app = document.getElementById("app");
+const LETRAS = "ABCDE";
+const nGO = BANCO.filter(q=>q.area==="GO").length, nOB = BANCO.filter(q=>q.area==="OB").length;
+let cfg = {go:10, ob:10, imediata:false};
+let prova = null; // {qs:[{q, ordem:[idx], resp:null}], fim:false, inicio}
+let filtro = "todas";
+
+const embaralhar = a => { a = a.slice(); for (let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+const esc = s => s.replace(/[&<>]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+
+function telaInicio(){
+  document.body.classList.add("inicio");
+  $app.innerHTML = `
+  <section class="card">
+    <h1>Simulado TEGO</h1>
+    <div class="faixa"></div>
+    <p class="lead">Questões de <b>ginecologia</b> e <b>obstetrícia</b> no modelo da prova do Título de Especialista, com ênfase em ultrassonografia. Cada alternativa tem correção comentada.</p>
+    <div class="escolha">
+      ${blocoArea("go","Ginecologia","SOP, endométrio, miomas, massas anexiais, ectópica…",nGO)}
+      ${blocoArea("ob","Obstetrícia","Datação, TN, colo, crescimento, Doppler, placenta, gêmeos…",nOB)}
+    </div>
+    <div class="opcoes">
+      <label><input type="checkbox" id="imediata" ${cfg.imediata?"checked":""}> Mostrar a correção logo após cada resposta (modo estudo)</label>
+    </div>
+    <button class="btn ouro" id="iniciar">Iniciar simulado · <span id="tot"></span> questões</button>
+    <p class="lead" style="font-size:13px;margin-top:12px">As questões e as alternativas aparecem em ordem aleatória a cada simulado.</p>
+  </section>`;
+  const atualizar = () => {
+    ["go","ob"].forEach(a=>{ document.getElementById("v-"+a).value = cfg[a]; document.getElementById("r-"+a).value = cfg[a]; });
+    const t = cfg.go+cfg.ob; document.getElementById("tot").textContent = t;
+    document.getElementById("iniciar").disabled = t===0;
+  };
+  $app.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{
+    const a=b.dataset.a, max=a==="go"?nGO:nOB;
+    cfg[a]=Math.max(0,Math.min(max,cfg[a]+(+b.dataset.d))); atualizar();
+  });
+  ["go","ob"].forEach(a=>document.getElementById("r-"+a).oninput=e=>{cfg[a]=+e.target.value; atualizar();});
+  document.getElementById("imediata").onchange=e=>cfg.imediata=e.target.checked;
+  document.getElementById("iniciar").onclick=iniciar;
+  atualizar();
+}
+function blocoArea(a,nome,desc,max){
+  return `<div class="area"><h3>${nome}</h3><p>${desc}</p>
+    <div class="passo"><button data-a="${a}" data-d="-1" aria-label="Menos">−</button>
+    <output id="v-${a}">0</output><button data-a="${a}" data-d="1" aria-label="Mais">+</button>
+    <span class="de">de ${max}</span></div>
+    <input type="range" id="r-${a}" min="0" max="${max}" value="${cfg[a]}" aria-label="Quantidade de ${nome}"></div>`;
+}
+
+function iniciar(){
+  const go = embaralhar(BANCO.filter(q=>q.area==="GO")).slice(0,cfg.go);
+  const ob = embaralhar(BANCO.filter(q=>q.area==="OB")).slice(0,cfg.ob);
+  prova = { qs: embaralhar(go.concat(ob)).map(q=>({q, ordem:embaralhar([0,1,2,3,4]), resp:null, vista:false})), fim:false, inicio:Date.now() };
+  filtro="todas";
+  telaProva();
+  scrollTo({top:0});
+}
+
+function htmlQuestao(it,i,mostrar){
+  const q=it.q, tag=q.area==="GO"?'<span class="tag go">Ginecologia</span>':'<span class="tag ob">Obstetrícia</span>';
+  let status="";
+  if (mostrar){
+    const certa = it.resp!==null && q.alts[it.resp].ok;
+    status = it.resp===null ? '<p class="res-q br">Em branco</p>' : certa ? '<p class="res-q ok">✓ Você acertou</p>' : '<p class="res-q no">✗ Você errou</p>';
+  }
+  const alts = it.ordem.map((k,pos)=>{
+    const a=q.alts[k]; let cls="alt";
+    if (mostrar){ if(a.ok) cls+=" certa"; else if(it.resp===k) cls+=" errada"; }
+    else if (it.resp===k) cls+=" marcada";
+    const exp = mostrar ? `<span class="exp">${a.ok?"<b>Correta.</b>":'<b class="n">Incorreta.</b>'} ${a.e}</span>` : "";
+    return `<li class="${cls}" data-q="${i}" data-k="${k}"><span class="l">${LETRAS[pos]}</span><span class="txt">${a.t}${exp}</span></li>`;
+  }).join("");
+  return `<article class="card q ${mostrar?"corrigida":""}" id="q${i}">
+    <div class="meta"><span class="num">${i+1}.</span>${tag}<span class="tag tema">${q.tema}</span></div>
+    ${status}
+    <p class="enun">${q.enun}</p>
+    <ul class="alts">${alts}</ul>
+    ${mostrar?`<div class="coment"><strong>Para fixar:</strong> ${q.com}</div>`:""}
+  </article>`;
+}
+
+function telaProva(){
+  document.body.classList.remove("inicio");
+  const n=prova.qs.length;
+  $app.innerHTML = `
+    <div class="barra"><div class="linha"><span id="resp">0 de ${n} respondidas</span><span id="tempo">00:00</span></div><div class="prog"><i id="pbar"></i></div></div>
+    <div id="lista">${prova.qs.map((it,i)=>htmlQuestao(it,i,cfg.imediata&&it.vista)).join("")}</div>
+    <div class="rodape-q"><button class="btn claro" id="sair">Voltar ao início</button><button class="btn ouro" id="fim">Finalizar e ver correção</button></div>`;
+  $app.querySelector("#lista").onclick = e=>{
+    const li=e.target.closest(".alt"); if(!li) return;
+    const i=+li.dataset.q, it=prova.qs[i]; if (cfg.imediata && it.vista) return;
+    it.resp=+li.dataset.k;
+    if (cfg.imediata) it.vista=true;
+    document.getElementById("q"+i).outerHTML = htmlQuestao(it,i,cfg.imediata&&it.vista);
+    progresso();
+  };
+  document.getElementById("sair").onclick=()=>{ if(confirm("Sair do simulado? As respostas serão perdidas.")){ pararRelogio(); telaInicio(); } };
+  document.getElementById("fim").onclick=()=>{
+    const br=prova.qs.filter(it=>it.resp===null).length;
+    if (br && !confirm(`Há ${br} questão(ões) em branco. Finalizar mesmo assim?`)) return;
+    finalizar();
+  };
+  progresso(); relogio();
+}
+function progresso(){
+  const n=prova.qs.length, r=prova.qs.filter(it=>it.resp!==null).length;
+  document.getElementById("resp").textContent=`${r} de ${n} respondidas`;
+  document.getElementById("pbar").style.width=(100*r/n)+"%";
+}
+let _t=null;
+const mmss = ms => { const s=Math.floor(ms/1000); return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0"); };
+function relogio(){ pararRelogio(); _t=setInterval(()=>{ const el=document.getElementById("tempo"); if(el) el.textContent=mmss(Date.now()-prova.inicio); },1000); }
+function pararRelogio(){ if(_t) clearInterval(_t); _t=null; }
+
+function finalizar(){
+  pararRelogio(); prova.fim=true; prova.dur=Date.now()-prova.inicio;
+  telaResultado(); scrollTo({top:0});
+}
+function telaResultado(){
+  document.body.classList.remove("inicio");
+  const qs=prova.qs, ac=it=>it.resp!==null&&it.q.alts[it.resp].ok;
+  const tot=qs.length, acertos=qs.filter(ac).length;
+  const por=a=>{ const l=qs.filter(it=>it.q.area===a); return l.length?`${l.filter(ac).length}/${l.length}`:"—"; };
+  const pct=Math.round(100*acertos/tot);
+  const msg = pct>=80?"Excelente desempenho!":pct>=60?"Bom resultado — revise os comentários das que errou.":"Vale revisar os temas e refazer o simulado.";
+  const lista = qs.map((it,i)=>({it,i})).filter(({it})=> filtro==="todas" || (filtro==="erradas" && !ac(it)) || (filtro==="certas" && ac(it)));
+  $app.innerHTML = `
+    <section class="card">
+      <h2>Resultado do simulado</h2><div class="faixa"></div>
+      <p class="lead"><span class="total">${acertos} de ${tot} acertos (${pct}%)</span> · tempo ${mmss(prova.dur)} · ${msg}</p>
+      <div class="placar"><div><b>${pct}%</b><span>Geral</span></div><div><b>${por("GO")}</b><span>Ginecologia</span></div><div><b>${por("OB")}</b><span>Obstetrícia</span></div></div>
+      <div class="filtros">
+        <button data-f="todas" class="${filtro==="todas"?"on":""}">Todas</button>
+        <button data-f="erradas" class="${filtro==="erradas"?"on":""}">Erradas e em branco</button>
+        <button data-f="certas" class="${filtro==="certas"?"on":""}">Certas</button>
+      </div>
+    </section>
+    ${lista.map(({it,i})=>htmlQuestao(it,i,true)).join("") || '<section class="card"><p class="lead">Nenhuma questão neste filtro.</p></section>'}
+    <div class="rodape-q"><button class="btn claro" id="novo">Configurar novo simulado</button><button class="btn ouro" id="refazer">Refazer com as mesmas quantidades</button></div>`;
+  $app.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{ filtro=b.dataset.f; telaResultado(); });
+  document.getElementById("novo").onclick=()=>{ telaInicio(); scrollTo({top:0}); };
+  document.getElementById("refazer").onclick=iniciar;
+}
+
+telaInicio();
+</script>
+</body>
+</html>
