@@ -50,7 +50,28 @@
     "Embrião de 7 semanas, com registro da atividade cardíaca.");
   img("Regurgitação tricúspide no 1º trimestre", U.espectro(t => 34 * U.g(t, .1, .05) + 48 * U.g(t, .28, .05) - 96 * U.g(t, .65, .11), { lim: 120, rotulo: "Valva tricúspide — 12s4d" }).replace("</svg>",`<g font-size="11" fill="#ffd400"><text x="47" y="110">E</text><text x="68" y="96">A</text></g>` +`<path d="M81 254 V262 H152 V254" stroke="#7fd3ff" stroke-width="1.5" fill="none"/><text x="116" y="276" fill="#7fd3ff" font-size="11" text-anchor="middle">sístole: do fim de A até a próxima E</text>` +`<path d="M84 246 H148" stroke="#ffd400" stroke-width="2" stroke-dasharray="4 3"/><text x="152" y="250" fill="#ffd400" font-size="11">jato</text>` + "</svg>"), "Doppler pulsado sobre a valva tricúspide, no corte de quatro câmaras.");
   img("Ducto venoso no 1º trimestre", U.espectro(U.dv(-12), { lim: 80, rotulo: "Ducto venoso — 12s6d · CCN 68 mm" }), "Doppler do ducto venoso no rastreamento do primeiro trimestre.");
-  img("Aliasing", U.espectro(t => { const v = U.umb(28)(t) * 1.1; return v > 50 ? v - 100 : v; }, { lim: 50, rotulo: "Artéria umbilical — escala 50 cm/s" }), "Doppler da artéria umbilical com a configuração atual do aparelho.");
+  // aliasing: picos cortados no topo da escala (+50) e as pontas rebatidas a partir da borda de baixo (−50)
+  (function () {
+    const lim = 50, base = 150, k = 110 / lim, x0 = 40, x1 = 380, n = 3;
+    const f = t => U.umb(22)(t) * 0.8;            // pico real ~72 cm/s, diástole ~18 cm/s
+    const Y = v => (base - v * k).toFixed(1), fundo = base + 110;
+    let topo = `M${x0} ${base}`, pontas = "";
+    let aberta = false, seg = "";
+    for (let x = x0; x <= x1; x += 2) {
+      const v = f(((x - x0) / (x1 - x0) * n) % 1);
+      topo += ` L${x} ${Y(Math.min(v, lim))}`;
+      if (v > lim) { if (!aberta) { seg = `M${x} ${fundo}`; aberta = true; } seg += ` L${x} ${Y(v - 2 * lim)}`; }
+      else if (aberta) { pontas += seg + ` L${x} ${fundo}Z`; aberta = false; }
+    }
+    topo += ` L${x1} ${base}Z`;
+    const s = `<rect x="36" y="38" width="350" height="228" fill="#080808" stroke="#333"/>` +
+      `<path d="${topo}" fill="#e6e6e6" opacity=".92"/><path d="${pontas}" fill="#e6e6e6" opacity=".92"/>` +
+      `<line x1="${x0}" y1="${base}" x2="${x1 + 6}" y2="${base}" stroke="#7fd3ff" stroke-width="1.2"/>` +
+      U.txt(392, 44, "+50") + U.txt(392, base + 4, "0") + U.txt(392, 264, "−50") + U.txt(392, 278, "cm/s") + U.txt(44, 24, "Artéria umbilical — escala ±50 cm/s") +
+      U.seta(212, 172, 168, 44) + U.txt(216, 178, "pico cortado no topo") +
+      U.seta(212, 204, 180, 236) + U.txt(216, 206, "ponta do pico surge embaixo");
+    img("Aliasing", U.preto(s), "Doppler da artéria umbilical com a configuração atual do aparelho.");
+  })();
 
   /* ---------- questões ---------- */
   q("Artérias uterinas no 1º trimestre",
@@ -225,7 +246,7 @@
     "Ducto venoso com onda a reversa no primeiro trimestre: mais risco de aneuploidia e cardiopatia. Com cariótipo normal, fazer ecocardiografia fetal.");
 
   q("Aliasing",
-    "Ao registrar o Doppler da artéria umbilical, o médico obtém o traçado da imagem: o topo dos picos sistólicos aparece abaixo da linha de base. Para corrigir esse artefato, ele deve:",
+    "Ao registrar o Doppler da artéria umbilical, o médico obtém o traçado da imagem: os picos sistólicos ficam cortados no alto da escala e as pontas reaparecem na parte de baixo da tela. Para corrigir esse artefato, ele deve:",
     [["Aumentar o ganho do Doppler.", 0, "O ganho controla a intensidade do sinal exibido. Aumentá-lo não resolve o aliasing e ainda pode criar ruído e espelhamento."],
      ["Aumentar a escala de velocidade (PRF) e/ou baixar a linha de base.", 1, "A imagem mostra aliasing: quando o desvio Doppler supera o limite de Nyquist (PRF ÷ 2), o pico se dobra e aparece do outro lado da linha de base. Corrige-se aumentando a PRF (escala de velocidade) ou baixando a linha de base. Também ajudam um transdutor de frequência menor ou um ângulo maior, mas o ângulo deve continuar abaixo de 30° na artéria umbilical."],
      ["Reduzir a escala de velocidade (PRF), para ver melhor a diástole.", 0, "Reduzir a PRF baixa o limite de Nyquist e piora o aliasing. Só serve para vasos de fluxo lento."],
